@@ -1,0 +1,286 @@
+:root {
+    font-family: system-ui, -apple-system, sans-serif;
+    --bg-color: #f4f4f9;
+    --primary: #007aff;
+    --success: #34c759;
+    --error: #ff3b30;
+    --panel-bg: rgba(255, 255, 255, 0.95);
+}
+
+/* --- Splash Screen --- */
+#splash-screen {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: white;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.5s ease-out;
+}
+
+.splash-logo { width: 60%; max-width: 250px; margin-bottom: 20px; }
+
+.loader {
+    width: 30px; height: 30px;
+    border: 3px solid #eee;
+    border-top: 3px solid var(--primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+body {
+    margin: 0; 
+    padding: 20px 10px 80px 10px;
+    background: var(--bg-color);
+    display: flex; 
+    flex-direction: column; 
+    align-items: center;
+}
+
+.logo-container {
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    justify-content: center;
+    padding: 10px 0 20px 0;
+    position: relative;
+}
+
+.app-logo {
+    width: 70%;
+    height: auto;
+    display: block;
+}
+
+.panel {
+    width: 100%; 
+    max-width: 400px; 
+    margin-bottom: 15px; 
+    padding: 15px; 
+    background: white; 
+    border-radius: 12px; 
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    box-sizing: border-box;
+}
+
+.dashboard-section {
+    border-top: 1px solid #eee;
+    padding: 12px 0;
+}
+.dashboard-section:first-child { border-top: none; padding-top: 0; }
+
+.section-title { margin: 0 0 10px 0; font-size: 0.9rem; color: #666; text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* Buttons */
+button { cursor: pointer; border-radius: 8px; font-weight: 600; transition: all 0.2s; }
+.btn-blue { background: var(--primary); color: white; border: none; padding: 10px; }
+.btn-green { background: var(--success); color: white; border: none; padding: 10px; }
+.btn-outline { background: transparent; border: 1px solid #ccc; padding: 6px 12px; font-size: 0.8rem;}
+.btn-outline-blue { background: transparent; border: 1px solid var(--primary); color: var(--primary); padding: 5px 10px; font-size: 0.75rem; }
+
+.primary-btn {
+    padding: 14px; font-size: 1rem; color: white; 
+    background: var(--primary); border: none; width: 100%;
+    box-shadow: 0 4px 6px rgba(0,122,255,0.2);
+}
+
+/* --- User Auth Layout --- */
+#logged-in-state {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.user-info-left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.user-label {
+    font-size: 0.85rem;
+    color: #333;
+}
+
+/* --- Sticky Palette --- */
+#palette-wrapper {
+    position: sticky;
+    top: 10px; 
+    z-index: 100;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15); 
+}
+
+/* Palette Styling */
+.palette-header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    border-bottom: 1px solid #eee; padding-bottom: 12px; margin-bottom: 15px;
+}
+
+#puzzle-meta { display: flex; gap: 8px; margin-top: 4px; }
+#difficulty-badge { font-size: 0.7rem; padding: 2px 6px; border-radius: 4px; background: #eee; font-weight: bold; }
+#solved-badge { font-size: 0.7rem; color: #999; font-style: italic; }
+
+#palette {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    width: 100%;
+}
+
+.palette-item {
+    aspect-ratio: 1;
+    position: relative;
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.palette-item.selected {
+    box-shadow: 0 0 0 3px black;
+    z-index: 5;
+}
+
+/* Square Selects & Fixed Piece */
+.palette-item select, .fixed-piece {
+    width: 100%; 
+    height: 100%;
+    border: none; 
+    background: transparent;
+    color: white; 
+    font-weight: bold; 
+    font-size: 1.1rem;
+    text-align: left;
+    padding-left: 8px;
+    display: flex;
+    align-items: center;
+    appearance: none;
+    cursor: pointer; 
+    text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+    z-index: 2;
+    box-sizing: border-box;
+}
+
+.palette-item select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 6px center;
+    background-size: 12px;
+}
+.palette-item select:disabled,
+.fixed-piece { pointer-events: none;}
+
+/* Grids */
+#solve-area { width: 100%; max-width: 400px; display: flex; flex-direction: column; align-items: center; }
+.hidden { display: none !important; }
+
+#grids {
+    display: flex; flex-direction: column; gap: 20px;
+    margin: 20px 0; width: 100%; max-width: 220px;
+}
+.grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 4px; background: #ddd; padding: 4px; border-radius: 8px;
+}
+.cell { aspect-ratio: 1; background: #fff; border-radius: 4px; cursor: pointer; }
+
+/* Progress Bar & Dividers */
+.progress-labels { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: bold; margin-bottom: 6px; }
+
+.progress-track { 
+    width: 100%; 
+    height: 14px; 
+    background: #eee; 
+    border-radius: 7px; 
+    overflow: hidden; 
+    position: relative; 
+}
+
+.progress-gradient-bg {
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(to right, 
+        #FF3B30 0%, #FF3B30 0.53%,
+        #FF9500 0.53%, #FF9500 2.67%,
+        #FFCC00 2.67%, #FFCC00 10.70%,
+        #4CD964 10.70%, #4CD964 26.74%,
+        #5AC8FA 26.74%, #5AC8FA 53.48%,
+        #007AFF 53.48%, #007AFF 80.21%,
+        #5856D6 80.21%, #5856D6 100%
+    );
+}
+
+#progress-mask {
+    position: absolute; top: 0; right: 0; bottom: 0;
+    background: #e8e8e8; 
+    width: 100%; 
+    transition: width 0.6s ease-out;
+    z-index: 5;
+}
+
+.level-divider {
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 3px;
+    z-index: 10;
+    box-shadow: 1px 0 2px rgba(0,0,0,0.2); 
+}
+
+/* Badge System */
+#badge-container {
+    display: flex;
+    justify-content: flex-end; 
+    gap: 2px;
+    margin: 0;
+    flex-wrap: wrap; 
+    flex: 1; 
+}
+
+.badge-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* See All Puzzles Link & List */
+#see-all-link {
+    display: block;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--primary);
+    text-decoration: none;
+    margin-top: 10px;
+    font-weight: bold;
+}
+#all-puzzles-section {
+    max-height: 200px;
+    overflow-y: auto;
+    margin-top: 10px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    background: #fafafa;
+}
+#puzzles-list { list-style: none; padding: 0; margin: 0; }
+#puzzles-list li {
+    padding: 8px 12px;
+    border-bottom: 1px solid #eee;
+    font-size: 0.8rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+}
+#puzzles-list li:hover { background: #f0f0f0; }
+#puzzles-list li.solved { color: var(--success); font-weight: bold; }
+#puzzles-list li:last-child { border-bottom: none; }
+
+/* Status Messages */
+#completion-status { margin: 15px 0; color: var(--success); font-weight: bold; font-size: 0.9rem; text-align: center; display: none; }
+#result { margin-top: 15px; padding: 12px; border-radius: 8px; text-align: center; width: 100%; box-sizing: border-box; font-size: 0.9rem; }
+.success { background: #d4edda; color: #155724; }
+.error { background: #f8d7da; color: #721c24; }

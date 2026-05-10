@@ -1,0 +1,88 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>qbuzzle solver</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <div id="splash-screen">
+        <img src="logo.png" alt="qbuzzle logo" class="splash-logo">
+        <div class="loader"></div>
+    </div>
+
+    <div class="logo-container">
+        <button id="pwa-install-btn" class="btn-green hidden" style="position: absolute; top: 10px; right: 10px; font-size: 0.8rem; padding: 6px 10px;">Install App</button>
+        <img src="logo.png" alt="qbuzzle logo" class="app-logo">
+    </div>
+
+    <div id="dashboard" class="panel">
+        <div id="auth-ui" class="dashboard-section">
+            <div id="login-form">
+                <h3 class="section-title">Sign In</h3>
+                <div class="auth-inputs">
+                    <input type="email" id="email" placeholder="Email">
+                    <input type="password" id="password" placeholder="Password">
+                </div>
+                <div class="auth-buttons">
+                    <button onclick="handleSignIn()" class="btn-blue">Sign In</button>
+                    <button onclick="handleSignUp()" class="btn-green">Sign Up</button>
+                </div>
+            </div>
+            <div id="logged-in-state" style="display: none;">
+                <div class="user-info-left">
+                    <span class="user-label">User: <strong id="user-email"></strong></span>
+                    <button onclick="handleSignOut()" class="btn-outline">Sign Out</button>
+                </div>
+                <div id="badge-container"></div>
+            </div>            
+        </div>
+
+        <div id="progress-container" class="dashboard-section">
+            <div class="progress-labels">
+                <span>Total Progress</span>
+                <span id="progress-text">0 / 187</span>
+            </div>
+            <div class="progress-track" id="progress-track">
+                <div class="progress-gradient-bg"></div>
+                <div id="progress-mask"></div>
+                </div>
+            <a href="#" id="see-all-link" onclick="togglePuzzleList(event)">See all puzzles</a>
+            
+            <div id="all-puzzles-section" class="hidden">
+                <ul id="puzzles-list"></ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="palette-wrapper" class="panel">
+        <div class="palette-header">
+            <div>
+                <h3 class="section-title">My Next Puzzle</h3>
+                <div id="puzzle-meta">
+                    <span id="difficulty-badge">---</span>
+                    <span id="solved-badge">Unsolved</span>
+                </div>
+            </div>
+            <button id="gen-btn" onclick="selectRandomUnsolvedPuzzle()" class="btn-outline-blue">New Puzzle</button>
+        </div>
+        
+        <div id="palette"></div>
+
+        <button id="solved-it-btn" onclick="revealGrids()" class="primary-btn" style="margin-top: 15px;">Enter Solution</button>
+    </div>
+
+    <div id="solve-area" class="hidden panel">
+        <div id="grids"></div>
+        
+        <div id="completion-status">✓ You have completed this puzzle!</div>
+        <button id="check-btn" class="primary-btn">Confirm Solution</button>
+        <div id="result"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
